@@ -1,0 +1,92 @@
+/* =========================================
+   Design tokens: copy them from your Figma Design System
+   ========================================= */
+:root {
+  --color-bg: #f5f6fa;
+  --color-text: #1f2937;
+  --color-primary: #4f46e5;
+  --color-accent: #f97316;
+  --font-main: system-ui, sans-serif;
+
+  /* Live values written by js/main.js */
+  --sensor: 0; /* 0 to 1 */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-main);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* =========================================
+   Connection bar
+   ========================================= */
+.connection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+}
+
+.status {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.status.is-on {
+  color: #15803d;
+}
+
+.status.is-off {
+  color: #b91c1c;
+}
+
+button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* =========================================
+   Scenes: only the one matching body[data-state] is shown
+   ========================================= */
+main {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - 80px);
+  text-align: center;
+}
+
+.scene {
+  display: none;
+}
+
+body[data-state="idle"] .scene-idle,
+body[data-state="play"] .scene-play,
+body[data-state="end"] .scene-end {
+  display: block;
+}
+
+/* =========================================
+   Example visual driven by --sensor
+   ========================================= */
+.meter {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--color-accent);
+  transform: scale(calc(0.3 + var(--sensor) * 0.7));
+  transition: transform 0.1s ease-out;
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Hybrid interactive project — Multimedia Technologies I" />
+    <title>Project name</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-state="idle">
+    <!-- Connection bar: designed in Figma as its own state -->
+    <header class="connection">
+      <p id="status" class="status is-off">Object not connected</p>
+      <button id="connect-button" class="connect">Connect your object</button>
+    </header>
+
+    <main>
+      <!-- Idle: attract screen that explains what to do -->
+      <section class="scene scene-idle" aria-live="polite">
+        <h1>Project name</h1>
+        <p>Tell the user what to do with the object.</p>
+      </section>
+
+      <!-- Play: the experience itself -->
+      <section class="scene scene-play">
+        <div class="meter" aria-hidden="true"></div>
+        <p>Sensor: <strong id="sensor-value">0</strong></p>
+      </section>
+
+      <!-- End: result and restart -->
+      <section class="scene scene-end">
+        <h2>Well done</h2>
+        <button id="restart-button">Start again</button>
+      </section>
+    </main>
+
+    <script src="js/simple-web-serial.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
